@@ -31,6 +31,10 @@ public class Place {
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "opening_hours", columnDefinition = "JSON")
     private String openingHours;
+    @Column(name = "estimated_visit_duration_minutes")
+    private Integer estimatedVisitDurationMinutes;
+    @Column(name = "max_group_size")
+    private Integer maxGroupSize;
     @Column(name = "is_wheelchair_accessible")
     private Boolean wheelchairAccessible = false;
     @Column(name = "has_parking")
@@ -162,5 +166,17 @@ public class Place {
     }
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
+    }
+    public Integer getEstimatedVisitDurationMinutes() {
+        return estimatedVisitDurationMinutes;
+    }
+    public void setEstimatedVisitDurationMinutes(Integer estimatedVisitDurationMinutes) {
+        this.estimatedVisitDurationMinutes = estimatedVisitDurationMinutes;
+    }
+    public Integer getMaxGroupSize() {
+        return maxGroupSize;
+    }
+    public void setMaxGroupSize(Integer maxGroupSize) {
+        this.maxGroupSize = maxGroupSize;
     }
 }
